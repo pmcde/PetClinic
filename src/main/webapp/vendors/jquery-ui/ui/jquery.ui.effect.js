@@ -203,7 +203,16 @@ function stringParse( string ) {
 			spaceName = parser.space || "rgba";
 
 		if ( values ) {
-			parsed = inst[ spaceName ]( values );
+			if ( !Object.prototype.hasOwnProperty.call( spaces, spaceName ) ) {
+				return;
+			}
+			if ( spaceName === "rgba" ) {
+				parsed = inst.rgba( values );
+			} else if ( spaceName === "hsla" ) {
+				parsed = inst.hsla( values );
+			} else {
+				return;
+			}
 
 			// if this was an rgba parse the assignment might happen twice
 			// oh well....
