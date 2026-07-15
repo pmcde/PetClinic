@@ -864,8 +864,21 @@ $.extend(Datepicker.prototype, {
 			if ( $.effects && ( $.effects.effect[ showAnim ] || $.effects[ showAnim ] ) ) {
 				inst.dpDiv.hide(showAnim, $.datepicker._get(inst, "showOptions"), duration, postProcess);
 			} else {
-				inst.dpDiv[(showAnim === "slideDown" ? "slideUp" :
-					(showAnim === "fadeIn" ? "fadeOut" : "hide"))]((showAnim ? duration : null), postProcess);
+				var allowedMethods = {
+					"slideDown": "slideUp",
+					"fadeIn": "fadeOut"
+				};
+				var methodName = "hide";
+				if (showAnim && Object.prototype.hasOwnProperty.call(allowedMethods, showAnim)) {
+					methodName = allowedMethods[showAnim];
+				}
+				if (methodName === "slideUp") {
+					inst.dpDiv.slideUp((showAnim ? duration : null), postProcess);
+				} else if (methodName === "fadeOut") {
+					inst.dpDiv.fadeOut((showAnim ? duration : null), postProcess);
+				} else {
+					inst.dpDiv.hide((showAnim ? duration : null), postProcess);
+				}
 			}
 
 			if (!showAnim) {
