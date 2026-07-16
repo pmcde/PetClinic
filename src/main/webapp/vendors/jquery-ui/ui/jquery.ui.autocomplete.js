@@ -540,7 +540,22 @@ $.widget( "ui.autocomplete", {
 			this.menu.blur();
 			return;
 		}
-		this.menu[ direction ]( event );
+		if ( typeof direction === "string" && this.menu.hasOwnProperty( direction ) && typeof this.menu[ direction ] === "function" ) {
+			switch( direction ) {
+				case "next":
+					this.menu.next( event );
+					break;
+				case "previous":
+					this.menu.previous( event );
+					break;
+				case "nextPage":
+					this.menu.nextPage( event );
+					break;
+				case "previousPage":
+					this.menu.previousPage( event );
+					break;
+			}
+		}
 	},
 
 	widget: function() {
