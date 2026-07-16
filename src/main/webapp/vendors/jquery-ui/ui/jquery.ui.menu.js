@@ -547,10 +547,10 @@ $.widget( "ui.menu", {
 				next = this.active
 					[ direction === "first" ? "prevAll" : "nextAll" ]( ".ui-menu-item" )
 					.eq( -1 );
-			} else {
-				next = this.active
-					[ direction + "All" ]( ".ui-menu-item" )
-					.eq( 0 );
+			} else if ( direction === "next" ) {
+				next = this.active.nextAll( ".ui-menu-item" ).eq( 0 );
+			} else if ( direction === "prev" ) {
+				next = this.active.prevAll( ".ui-menu-item" ).eq( 0 );
 			}
 		}
 		if ( !next || !next.length || !this.active ) {
